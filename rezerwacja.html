@@ -40,6 +40,7 @@
   .svc{flex-wrap:wrap}
   .svc .pr s{color:var(--muted);margin-right:4px}
   .svc .pr em{font-style:normal;font-weight:700;color:#c2105f}
+  .svc .addon-note{flex-basis:100%;order:5;margin:-2px 0 0 36px;color:var(--muted);font-size:12px}
   .svc .promo-note{flex-basis:100%;order:5;margin:-2px 0 0 36px;color:#c2105f;font-size:12px;font-weight:600}
   .hint{color:var(--muted);font-size:13px;margin:6px 2px 0}
   /* chips */
@@ -201,7 +202,9 @@ function load(){
     .catch(()=>{ if(!st.data) $('services').innerHTML='<div class="msg">Nie udało się pobrać terminów. Odśwież stronę.</div>'; });
 }
 
-const dur = () => state().services.size>1 ? st.data.rules.multi : st.data.rules.one;
+const isAddon = n => !!(st.data.services.find(x=>x.name===n)||{}).addon;
+const mainCount = () => [...st.services].filter(n=>!isAddon(n)).length;
+const dur = () => mainCount()>1 ? st.data.rules.multi : st.data.rules.one;
 function state(){ return st; }
 
 function render(data){
@@ -214,12 +217,13 @@ function drawServices(){
   const box=$('services'); box.innerHTML='';
   st.data.services.forEach(s=>{
     const el=document.createElement('div'); el.className='svc'; el.setAttribute('role','checkbox'); el.tabIndex=0;
-    el.innerHTML='<span class="ck">✓</span><b></b>'+(s.promo?'<span class="pr"><s>'+s.price+' zł</s> <em>'+s.promo.price+' zł</em></span>':'<span>'+s.price+' zł</span>');
+    el.innerHTML='<span class="ck">✓</span><b></b>'+(s.promo?'<span class="pr"><s>'+s.price+' zł</s> <em>'+s.promo.price+' zł</em></span>':'<span>'+(s.addon?'+':'')+s.price+' zł</span>');
+    if(s.addon){ el.classList.add('addon'); const t=document.createElement('small'); t.className='addon-note'; t.textContent='Dodatek do wybranej usługi'; el.querySelector('b').after(t); }
     if(s.promo){ const t=document.createElement('small'); t.className='promo-note'; t.textContent='🎄 Promocja świąteczna — wizyty do '+s.promo.until.slice(8,10)+'.'+s.promo.until.slice(5,7); el.querySelector('b').after(t); }
     el.querySelector('b').textContent=s.name;
     const toggle=()=>{ st.services.has(s.name)?st.services.delete(s.name):st.services.add(s.name);
       el.classList.toggle('on',st.services.has(s.name)); el.setAttribute('aria-checked',st.services.has(s.name));
-      st.hour=null; $('to2').disabled=!st.services.size; };
+      st.hour=null; $('to2').disabled=!mainCount(); };
     el.onclick=toggle; el.onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();} };
     box.appendChild(el);
   });
