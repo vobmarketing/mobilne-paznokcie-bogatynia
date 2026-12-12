@@ -101,3 +101,31 @@ footer .brand>span>span{font-family:'Playfair Display',Georgia,serif;font-style:
 #review-form label,#review-form input,#review-form select,#review-form textarea{margin:0}
 #review-form{gap:14px}
 .review-card img{cursor:zoom-in}
+
+/* Świąteczna promocja (do 24.12) — po tej dacie strona sama wraca do zwykłego wyglądu */
+html:not(.promo-on) .promo-only{display:none!important}
+html.promo-on .after-promo{display:none!important}
+.promo-tag{display:inline-block;font-style:normal;background:#ffe1ee;color:#b40d55;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.service-heading strong s{color:#a28a95;font-weight:500;margin-right:6px}
+.xmas-hero{background:linear-gradient(120deg,#fff1f6 0%,#fbe1eb 50%,#f7d4e2 100%);overflow:hidden;border-bottom:1px solid var(--line)}
+.xmas-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-width:1440px;margin:auto;min-height:620px}
+.xmas-copy{padding:48px 32px 52px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#6e0d2e}
+.xmas-copy p{margin:0}
+.xmas-eyebrow{font-family:'Playfair Display',serif;font-weight:600;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.xmas-eyebrow:before,.xmas-eyebrow:after,.xmas-flake:before,.xmas-flake:after{content:'';width:44px;height:1px;background:#c9a24a}
+.xmas-hero h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(40px,5.2vw,74px);line-height:1.05;letter-spacing:-1px;margin:10px 0 2px;color:#6e0d2e}
+.xmas-hero h1 em{color:#c2105f}
+.xmas-flake{color:#c9a24a;font-size:22px;display:flex;align-items:center;gap:12px;margin:6px 0 8px!important}
+.xmas-hero h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(26px,3vw,42px);line-height:1.12;margin:0;color:#5e0b28}
+.xmas-price{display:flex;align-items:baseline;justify-content:center;gap:18px;font-family:'Playfair Display',serif;margin:6px 0 10px!important}
+.xmas-price s{font-size:clamp(22px,2.4vw,32px);color:#a07a88;font-weight:600}
+.xmas-price strong{font-size:clamp(70px,8.4vw,120px);line-height:1;color:#6e0d2e;letter-spacing:-2px}
+.xmas-badge{background:linear-gradient(#a3123f,#760c32);color:#fff;font-weight:800;font-size:clamp(18px,2vw,26px);padding:10px 36px;border-radius:40px;border:2px solid #d9b25f;text-transform:uppercase;letter-spacing:.5px}
+.xmas-extra{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:#4e1428;margin:12px 0 4px!important;display:flex;align-items:center;gap:12px}
+.xmas-cta{margin-top:12px;background:#e0006f;color:#fff;font-size:21px;padding:18px 74px;justify-content:center;gap:0}
+.xmas-cta:hover{background:#c4005f}
+.xmas-loc{margin-top:16px!important;font-weight:700;font-size:17px;color:#4e1428}
+.xmas-photo{position:relative;min-height:100%}
+.xmas-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%;display:block}
+.xmas-photo:before{content:'';position:absolute;inset:0 auto 0 0;width:18%;background:linear-gradient(90deg,#fbe1eb,rgba(251,225,235,0));z-index:1}
+@media(max-width:900px){.xmas-inner{grid-template-columns:1fr;min-height:0}.xmas-photo{order:-1;height:min(78vw,440px)}.xmas-photo:before{inset:auto 0 0 0;width:auto;height:22%;background:linear-gradient(0deg,#fbe1eb,rgba(251,225,235,0))}.xmas-copy{padding:18px 20px 40px}.xmas-cta{padding:17px 56px}}

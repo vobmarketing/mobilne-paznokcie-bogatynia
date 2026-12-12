@@ -37,6 +37,10 @@
   .svc.on .ck{background:var(--pink);border-color:var(--pink);color:#fff}
   .svc b{flex:1;font-weight:500}
   .svc span{color:var(--muted);white-space:nowrap}
+  .svc{flex-wrap:wrap}
+  .svc .pr s{color:var(--muted);margin-right:4px}
+  .svc .pr em{font-style:normal;font-weight:700;color:#c2105f}
+  .svc .promo-note{flex-basis:100%;order:5;margin:-2px 0 0 36px;color:#c2105f;font-size:12px;font-weight:600}
   .hint{color:var(--muted);font-size:13px;margin:6px 2px 0}
   /* chips */
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -210,7 +214,8 @@ function drawServices(){
   const box=$('services'); box.innerHTML='';
   st.data.services.forEach(s=>{
     const el=document.createElement('div'); el.className='svc'; el.setAttribute('role','checkbox'); el.tabIndex=0;
-    el.innerHTML='<span class="ck">✓</span><b></b><span>'+s.price+' zł</span>';
+    el.innerHTML='<span class="ck">✓</span><b></b>'+(s.promo?'<span class="pr"><s>'+s.price+' zł</s> <em>'+s.promo.price+' zł</em></span>':'<span>'+s.price+' zł</span>');
+    if(s.promo){ const t=document.createElement('small'); t.className='promo-note'; t.textContent='🎄 Promocja świąteczna — wizyty do '+s.promo.until.slice(8,10)+'.'+s.promo.until.slice(5,7); el.querySelector('b').after(t); }
     el.querySelector('b').textContent=s.name;
     const toggle=()=>{ st.services.has(s.name)?st.services.delete(s.name):st.services.add(s.name);
       el.classList.toggle('on',st.services.has(s.name)); el.setAttribute('aria-checked',st.services.has(s.name));
@@ -316,7 +321,8 @@ function drawTimes(){
 function validate2(){ $('to3').disabled = !(st.date && st.hour!==null); }
 
 /* ---- dane ---- */
-function totalPrice(){ return st.data.services.filter(x=>st.services.has(x.name)).reduce((a,x)=>a+x.price,0); }
+function priceOf(x){ return x.promo && (!st.date || st.date<=x.promo.until) ? x.promo.price : x.price; }
+function totalPrice(){ return st.data.services.filter(x=>st.services.has(x.name)).reduce((a,x)=>a+priceOf(x),0); }
 function drawSummary(){
   const dt=new Date(st.date+'T12:00:00');
   $('summary').innerHTML='<b>'+dt.getDate()+' '+MON_G[dt.getMonth()]+' ('+WD[dt.getDay()]+'), '+tm(st.hour)+'–'+tm(st.hour+dur())+'</b><br>'+
